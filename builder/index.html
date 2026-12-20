@@ -58,7 +58,6 @@ button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:9
     <input id="link" readonly>
     <div class="row">
       <button class="sec" id="copy">העתקת ההודעה</button>
-      <a class="btn wa" id="wa" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
     </div>
     <div id="msg"></div>
   </div>
@@ -92,7 +91,6 @@ document.getElementById('make').onclick=function(){
   var find=gv2==='m'?'כאן תמצא':gv2==='f'?'כאן תמצאי':'כאן אפשר למצוא';
   var t='מושלם, איזה כיף! 😊\nהחיבור למערכת בוצע בהצלחה ואפשר להתחיל בלמידה.\n'+find+' את כל המידע החשוב על הליווי ועל אופן הלמידה:\n'+l+'\nמאחלת לך המון הצלחה והנאה מהדרך! 🌸';
   document.getElementById('msgtxt').value=t;
-  document.getElementById('wa').onclick=function(){this.href='https://wa.me/?text='+encodeURIComponent(document.getElementById('msgtxt').value)};
   document.getElementById('out').style.display='block';
 };
 document.getElementById('copy').onclick=function(){
