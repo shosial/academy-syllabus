@@ -35,6 +35,8 @@ button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:9
   <p class="sub">כותבים שם, בוחרים את המסלול שדובר בשיחה, ומקבלים קישור לשליחה.</p>
   <label for="name">שם התלמיד/ה</label>
   <input id="name" placeholder="לדוגמה: דנה" autocomplete="off">
+  <label for="g">לשון הפנייה</label>
+  <select id="g"><option value="">ניטרלי (ברירת מחדל)</option><option value="f">נקבה</option><option value="m">זכר</option></select>
   <label for="ver">איזה סילבוס</label>
   <select id="ver"><option value="standard">סילבוס לא מורחב</option><option value="extended">סילבוס מורחב</option></select>
   <label for="track">המסלול שנבחר</label>
@@ -59,6 +61,7 @@ document.getElementById('make').onclick=function(){
   var u=new URL('../'+ver.value+'/',location.href);
   if(n)u.searchParams.set('name',n);
   u.searchParams.set('track',trk.value);
+  var gv=document.getElementById('g').value;if(gv)u.searchParams.set('g',gv);
   var l=u.toString();
   document.getElementById('link').value=l;
   var t='היי'+(n?' '+n:'')+'! 🌸 זה הסילבוס האישי שלך באקדמית, עם המסלול שדיברנו עליו: '+l;
