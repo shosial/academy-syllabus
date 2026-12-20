@@ -7,6 +7,7 @@ var d=q.get('v')==='x'?'extended':'standard';
 var u=new URL('../'+d+'/',location.href);
 var n=(q.get('n')||'').trim();if(n)u.searchParams.set('name',n);
 if(T[q.get('t')])u.searchParams.set('track',T[q.get('t')]);
+if(q.get('b')==='y'||q.get('b')==='n')u.searchParams.set('b',q.get('b'));
 if(q.get('g')==='m'||q.get('g')==='f')u.searchParams.set('g',q.get('g'));
 location.replace(u.toString());
 </script></body></html>

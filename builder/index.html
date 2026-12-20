@@ -37,6 +37,15 @@ button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:9
   <input id="name" placeholder="לדוגמה: דנה" autocomplete="off">
   <label for="g">לשון הפנייה</label>
   <select id="g"><option value="">ניטרלי (ברירת מחדל)</option><option value="f">נקבה</option><option value="m">זכר</option></select>
+  <label>מה התלמיד/ה כבר יודע/ת להשתמש בו? (לסינון הבסיס הדיגיטלי)</label>
+  <div id="skills" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0 4px">
+    <label style="font-weight:400"><input type="checkbox" class="sk"> קנווה</label>
+    <label style="font-weight:400"><input type="checkbox" class="sk"> דרייב</label>
+    <label style="font-weight:400"><input type="checkbox" class="sk"> אינסטגרם</label>
+    <label style="font-weight:400"><input type="checkbox" class="sk"> פייסבוק</label>
+    <label style="font-weight:400"><input type="checkbox" class="sk"> טיקטוק</label>
+  </div>
+  <div id="bhint" style="font-size:14px;color:#8a5a6e;margin-bottom:6px"></div>
   <label for="ver">איזה סילבוס</label>
   <select id="ver"><option value="standard">סילבוס לא מורחב</option><option value="extended">סילבוס מורחב</option></select>
   <label for="track">המסלול שנבחר</label>
@@ -56,6 +65,10 @@ button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:9
 </div>
 <script>
 var base={standard:[['paid','ממומן'],['social','סושיאל']],extended:[['paid','ממומן'],['social','סושיאל'],['cash','קאש קלוד'],['paid_cash','ממומן וקאש קלוד (מומלץ)']]};
+var sks=[].slice.call(document.querySelectorAll('.sk'));
+function needB(){return !sks.every(function(c){return c.checked})}
+function hint(){document.getElementById('bhint').textContent=needB()?'לפי הסימונים: צריך להתחיל מהבסיס הדיגיטלי.':'לפי הסימונים: אפשר לדלג על הבסיס הדיגיטלי (יופיע כרענון לא חובה).'}
+sks.forEach(function(c){c.onchange=hint});hint();
 var ver=document.getElementById('ver'),trk=document.getElementById('track');
 function fill(){trk.innerHTML='';base[ver.value].forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];trk.appendChild(e)})}
 ver.onchange=fill;fill();
@@ -71,6 +84,7 @@ document.getElementById('make').onclick=function(){
   var qs=[];
   if(n)qs.push('n='+n.replace(/\s+/g,'%20'));
   qs.push('t='+tm[trk.value]);
+  qs.push('b='+(needB()?'y':'n'));
   if(gv2)qs.push('g='+gv2);
   if(ver.value==='extended')qs.push('v=x');
   var l=sh.origin+sh.pathname+'?'+qs.join('&');
