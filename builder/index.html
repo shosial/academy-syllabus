@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>יוצרים קישור אישי לתלמיד</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f91c7e;--g:linear-gradient(90deg,#f91c7e,#ff8a5c);--line:#fadbe8;--soft:#fff3f8;--ink:#2a1f27;--mute:#7a6a74}
+*{box-sizing:border-box;margin:0}
+body{font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:var(--soft);min-height:100vh;display:grid;place-items:center;padding:22px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:32px 28px;width:min(520px,100%);box-shadow:0 12px 34px rgba(249,28,126,.1)}
+img{width:200px;display:block;margin:0 auto 10px}
+h1{font-size:24px;font-weight:800;text-align:center;margin-bottom:4px}
+.sub{text-align:center;color:var(--mute);margin-bottom:22px;font-size:15px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+input,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--pink);border-color:transparent}
+button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:99px;padding:12px 22px;text-decoration:none;display:inline-block;text-align:center}
+.go{width:100%;margin-top:20px;background:var(--g);color:#fff;font-size:17px}
+#out{margin-top:20px;display:none}
+#link{width:100%;font-size:13.5px;direction:ltr;text-align:left;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.sec{background:#fff;color:var(--pink);border:1.5px solid var(--pink)}
+.wa{background:#25d366;color:#fff}
+#msg{color:var(--pink);font-weight:700;font-size:14px;min-height:20px;margin-top:6px;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="../standard/img/logo.png" alt="האקדמית">
+  <h1>קישור אישי לתלמיד</h1>
+  <p class="sub">כותבים שם, בוחרים את המסלול שדובר בשיחה, ומקבלים קישור לשליחה.</p>
+  <label for="name">שם התלמיד/ה</label>
+  <input id="name" placeholder="לדוגמה: דנה" autocomplete="off">
+  <label for="ver">איזה סילבוס</label>
+  <select id="ver"><option value="standard">סילבוס לא מורחב</option><option value="extended">סילבוס מורחב</option></select>
+  <label for="track">המסלול שנבחר</label>
+  <select id="track"></select>
+  <button class="go" id="make">יצירת קישור</button>
+  <div id="out">
+    <input id="link" readonly>
+    <div class="row">
+      <button class="sec" id="copy">העתקת הקישור</button>
+      <a class="btn wa" id="wa" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+    </div>
+    <div id="msg"></div>
+  </div>
+</div>
+<script>
+var base={standard:[['paid','ממומן'],['social','סושיאל']],extended:[['paid','ממומן'],['social','סושיאל'],['cash','קאש קלוד'],['paid_cash','ממומן וקאש קלוד (מומלץ)']]};
+var ver=document.getElementById('ver'),trk=document.getElementById('track');
+function fill(){trk.innerHTML='';base[ver.value].forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];trk.appendChild(e)})}
+ver.onchange=fill;fill();
+document.getElementById('make').onclick=function(){
+  var n=document.getElementById('name').value.trim();
+  var u=new URL('../'+ver.value+'/',location.href);
+  if(n)u.searchParams.set('name',n);
+  u.searchParams.set('track',trk.value);
+  var l=u.toString();
+  document.getElementById('link').value=l;
+  var t='היי'+(n?' '+n:'')+'! 🌸 זה הסילבוס האישי שלך באקדמית, עם המסלול שדיברנו עליו: '+l;
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(t);
+  document.getElementById('out').style.display='block';
+};
+document.getElementById('copy').onclick=function(){
+  var i=document.getElementById('link');i.select();
+  try{navigator.clipboard.writeText(i.value).then(function(){document.getElementById('msg').textContent='הקישור הועתק'})}catch(e){document.execCommand('copy');document.getElementById('msg').textContent='הקישור הועתק'}
+};
+</script>
+</body>
+</html>
