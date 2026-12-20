@@ -1,0 +1,12 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>סילבוס האקדמית</title></head><body style="font-family:sans-serif;text-align:center;padding:40px;color:#555">
+<p>טוען את הסילבוס…</p>
+<script>
+var q=new URLSearchParams(location.search);
+var T={p:'paid',s:'social',c:'cash',pc:'paid_cash'};
+var d=q.get('v')==='x'?'extended':'standard';
+var u=new URL('../'+d+'/',location.href);
+var n=(q.get('n')||'').trim();if(n)u.searchParams.set('name',n);
+if(T[q.get('t')])u.searchParams.set('track',T[q.get('t')]);
+if(q.get('g')==='m'||q.get('g')==='f')u.searchParams.set('g',q.get('g'));
+location.replace(u.toString());
+</script></body></html>

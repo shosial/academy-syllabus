@@ -43,9 +43,12 @@ button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:9
   <select id="track"></select>
   <button class="go" id="make">יצירת קישור</button>
   <div id="out">
+    <label for="msgtxt">ההודעה לתלמיד (אפשר לערוך)</label>
+    <textarea id="msgtxt" rows="8" style="width:100%;padding:12px;border:1.5px solid #fadbe8;border-radius:12px;font:inherit;font-size:15px;line-height:1.6"></textarea>
+    <label for="link">הקישור הקצר</label>
     <input id="link" readonly>
     <div class="row">
-      <button class="sec" id="copy">העתקת הקישור</button>
+      <button class="sec" id="copy">העתקת ההודעה</button>
       <a class="btn wa" id="wa" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
     </div>
     <div id="msg"></div>
@@ -62,15 +65,25 @@ document.getElementById('make').onclick=function(){
   if(n)u.searchParams.set('name',n);
   u.searchParams.set('track',trk.value);
   var gv=document.getElementById('g').value;if(gv)u.searchParams.set('g',gv);
-  var l=u.toString();
+  var tm={paid:'p',social:'s',cash:'c',paid_cash:'pc'};
+  var gv2=document.getElementById('g').value;
+  var sh=new URL('../go/',location.href);
+  var qs=[];
+  if(n)qs.push('n='+n.replace(/\s+/g,'%20'));
+  qs.push('t='+tm[trk.value]);
+  if(gv2)qs.push('g='+gv2);
+  if(ver.value==='extended')qs.push('v=x');
+  var l=sh.origin+sh.pathname+'?'+qs.join('&');
   document.getElementById('link').value=l;
-  var t='היי'+(n?' '+n:'')+'! 🌸 זה הסילבוס האישי שלך באקדמית, עם המסלול שדיברנו עליו: '+l;
-  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(t);
+  var find=gv2==='m'?'כאן תמצא':gv2==='f'?'כאן תמצאי':'כאן אפשר למצוא';
+  var t='מושלם, איזה כיף! 😊\nהחיבור למערכת בוצע בהצלחה ואפשר להתחיל בלמידה.\n'+find+' את כל המידע החשוב על הליווי ועל אופן הלמידה:\n'+l+'\nמאחלת לך המון הצלחה והנאה מהדרך! 🌸';
+  document.getElementById('msgtxt').value=t;
+  document.getElementById('wa').onclick=function(){this.href='https://wa.me/?text='+encodeURIComponent(document.getElementById('msgtxt').value)};
   document.getElementById('out').style.display='block';
 };
 document.getElementById('copy').onclick=function(){
-  var i=document.getElementById('link');i.select();
-  try{navigator.clipboard.writeText(i.value).then(function(){document.getElementById('msg').textContent='הקישור הועתק'})}catch(e){document.execCommand('copy');document.getElementById('msg').textContent='הקישור הועתק'}
+  var i=document.getElementById('msgtxt');i.select();
+  try{navigator.clipboard.writeText(i.value).then(function(){document.getElementById('msg').textContent='ההודעה הועתקה'})}catch(e){document.execCommand('copy');document.getElementById('msg').textContent='ההודעה הועתקה'}
 };
 </script>
 </body>
