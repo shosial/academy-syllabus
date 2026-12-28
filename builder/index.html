@@ -58,15 +58,9 @@ button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:9
   <select id="track"></select>
   <button class="go" id="make">יצירת קישור</button>
   <div id="out">
-    <label for="m1">הודעה 1: חיבור וקישור לסילבוס</label>
-    <textarea id="m1" rows="6" class="mt"></textarea>
-    <button class="sec cp" data-t="m1">העתקת הודעה 1</button>
-    <label for="m2">הודעה 2: מנטור, יעדים ושלבי עבודה</label>
-    <textarea id="m2" rows="14" class="mt"></textarea>
-    <button class="sec cp" data-t="m2">העתקת הודעה 2</button>
-    <label for="m3">הודעה 3: קבוצת התלמידים</label>
-    <textarea id="m3" rows="6" class="mt"></textarea>
-    <button class="sec cp" data-t="m3">העתקת הודעה 3</button>
+    <label for="m1">ההודעה לתלמיד (אפשר לערוך)</label>
+    <textarea id="m1" rows="24" class="mt"></textarea>
+    <button class="sec cp" data-t="m1">העתקת ההודעה</button>
     <label for="link">הקישור הקצר</label>
     <input id="link" readonly>
     <div id="msg"></div>
@@ -123,7 +117,7 @@ document.getElementById('make').onclick=function(){
   L.push('ובכלל, לאורך כל הדרך גם אני וגם '+mentorName+' פה כדי לעזור ולהיות איתך.');
   var m2=L.join('\n\n');
   var m3='קבוצת התלמידים נמצאת בתוך האפליקציה 😊\nלוחצים למטה על "תפריט", ואז על "קהילה". הקבוצה שלך היא "מתקדמים ביחד - האקדמית", ואפשר לכתוב ולשאול שם.\nהנה גם קישור ישיר: https://haakademit.vercel.app/community';
-  document.getElementById('m1').value=m1;document.getElementById('m2').value=m2;document.getElementById('m3').value=m3;
+  document.getElementById('m1').value=[m1,m2,m3].join('\n\n');
   document.getElementById('out').style.display='block';
 };
 [].forEach.call(document.querySelectorAll('.cp'),function(b){b.onclick=function(){
