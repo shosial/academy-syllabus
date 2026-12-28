@@ -7,6 +7,8 @@
 <title>יוצרים קישור אישי לתלמיד</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+.mt{width:100%;padding:12px;border:1.5px solid #fadbe8;border-radius:12px;font:inherit;font-size:15px;line-height:1.6;margin-bottom:8px}
+.cp{margin-bottom:16px}
 :root{--pink:#f91c7e;--g:linear-gradient(90deg,#f91c7e,#ff8a5c);--line:#fadbe8;--soft:#fff3f8;--ink:#2a1f27;--mute:#7a6a74}
 *{box-sizing:border-box;margin:0}
 body{font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:var(--soft);min-height:100vh;display:grid;place-items:center;padding:22px}
@@ -46,19 +48,27 @@ button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:9
     <label style="font-weight:400"><input type="checkbox" class="sk"> טיקטוק</label>
   </div>
   <div id="bhint" style="font-size:14px;color:#8a5a6e;margin-bottom:6px"></div>
+  <label for="hrs">כמה זמן ביום יש לתלמיד/ה ללמידה?</label>
+  <select id="hrs"><option value="">לא לציין</option><option value="30m">חצי שעה</option><option value="1">שעה</option><option value="1-2" selected>בין שעה לשעתיים</option><option value="2-3">בין שעתיים לשלוש שעות</option><option value="3">שלוש שעות ומעלה</option></select>
+  <label for="goal">מה היעד הכספי החודשי (₪ נוספים בחודש)?</label>
+  <input id="goal" inputmode="numeric" placeholder="לדוגמה: 6000" autocomplete="off">
   <label for="ver">איזה סילבוס</label>
   <select id="ver"><option value="standard">סילבוס לא מורחב</option><option value="extended">סילבוס מורחב</option></select>
   <label for="track">המסלול שנבחר</label>
   <select id="track"></select>
   <button class="go" id="make">יצירת קישור</button>
   <div id="out">
-    <label for="msgtxt">ההודעה לתלמיד (אפשר לערוך)</label>
-    <textarea id="msgtxt" rows="8" style="width:100%;padding:12px;border:1.5px solid #fadbe8;border-radius:12px;font:inherit;font-size:15px;line-height:1.6"></textarea>
+    <label for="m1">הודעה 1: חיבור וקישור לסילבוס</label>
+    <textarea id="m1" rows="6" class="mt"></textarea>
+    <button class="sec cp" data-t="m1">העתקת הודעה 1</button>
+    <label for="m2">הודעה 2: מנטור, יעדים ושלבי עבודה</label>
+    <textarea id="m2" rows="14" class="mt"></textarea>
+    <button class="sec cp" data-t="m2">העתקת הודעה 2</button>
+    <label for="m3">הודעה 3: קבוצת התלמידים</label>
+    <textarea id="m3" rows="6" class="mt"></textarea>
+    <button class="sec cp" data-t="m3">העתקת הודעה 3</button>
     <label for="link">הקישור הקצר</label>
     <input id="link" readonly>
-    <div class="row">
-      <button class="sec" id="copy">העתקת ההודעה</button>
-    </div>
     <div id="msg"></div>
   </div>
 </div>
@@ -79,24 +89,48 @@ document.getElementById('make').onclick=function(){
   var gv=document.getElementById('g').value;if(gv)u.searchParams.set('g',gv);
   var tm={paid:'p',social:'s',cash:'c',paid_cash:'pc'};
   var gv2=document.getElementById('g').value;
+  var hv=document.getElementById('hrs').value,yv=parseInt(document.getElementById('goal').value.replace(/[^0-9]/g,''),10)||0;
   var sh=new URL('../go/',location.href);
   var qs=[];
   if(n)qs.push('n='+n.replace(/\s+/g,'%20'));
   qs.push('t='+tm[trk.value]);
   qs.push('b='+(needB()?'y':'n'));
+  if(hv)qs.push('h='+hv);
+  if(yv)qs.push('y='+yv);
   if(gv2)qs.push('g='+gv2);
   if(ver.value==='extended')qs.push('v=x');
   var l=sh.origin+sh.pathname+'?'+qs.join('&');
   document.getElementById('link').value=l;
-  var find=gv2==='m'?'כאן תמצא':gv2==='f'?'כאן תמצאי':'כאן אפשר למצוא';
-  var t='מושלם, איזה כיף! 😊\nהחיבור למערכת בוצע בהצלחה ואפשר להתחיל בלמידה.\n'+find+' את כל המידע החשוב על הליווי ועל אופן הלמידה:\n'+l+'\nמאחלת לך המון הצלחה והנאה מהדרך! 🌸';
-  document.getElementById('msgtxt').value=t;
+  function G(m,f,nu){return gv2==='m'?m:gv2==='f'?f:nu}
+  var HL={'30m':'חצי שעה','1':'שעה','1-2':'בין שעה לשעתיים','2-3':'בין שעתיים לשלוש שעות','3':'שלוש שעות ומעלה'};
+  var social=trk.value==='social';
+  var mentorName=social?'שני':'דניאל';
+  var m1='מושלם, איזה כיף! 😊\nהחיבור למערכת בוצע בהצלחה ואפשר להתחיל בלמידה.\n'+G('כאן תמצא','כאן תמצאי','כאן אפשר למצוא')+' את כל המידע החשוב על הליווי ועל אופן הלמידה:\n'+l+'\nמאחלת לך המון הצלחה והנאה מהדרך! 🌸';
+  var L=[];
+  L.push((social?'לגבי המנטורית שלך, זו שני, מנטורית סושיאל וליווי מנטלי.':'לגבי המנטור שלך, זה דניאל, קמפיינר עם 7 שנים בתחום.')+' 😊');
+  if(hv||yv){
+    var g='לגבי יעדים: ';
+    if(hv)g+='ראיתי משיחת ההיכרות עם נוי שיש לך '+HL[hv]+' ביום';
+    if(hv&&yv)g+=', והמטרה הראשונית היא ';
+    else if(yv)g+='המטרה הראשונית היא ';
+    if(yv)g+='לייצר כ-'+yv.toLocaleString('en-US')+' ₪ נוספים בחודש';
+    g+='.';
+    L.push(g);
+  }
+  L.push('השלבים בעבודה שלך הם צפייה בשיעורים לפי הסדר שלהם:\n• פרקים 1+2: פרקי הקדמה ומוטיבציה.\n• פרק 3: נכנסים לתכל׳ס, שלב אחר שלב, ומדמים עבודה עם לקוח. זו מטרת המשימות.'+(social?'':'\n'+G('שים לב','שימי לב','שימו לב')+', תחום הממומן מתבצע דרך מחשב בלבד.'));
+  L.push('לאחר סיום הלמידה יש משימת סיכום, שהיא תחילת בניית תיק העבודות שלך, כי חשוב לצאת עם תיק עבודות אמיתי.');
+  L.push('ואז עוברים לשלב גיוס הלקוחות וליישום החומר. גם שם '+G('תקבל','תקבלי','יש')+' הדרכה ושלבים ברורים איך ומה לעשות.');
+  L.push('ובכלל, לאורך כל הדרך גם אני וגם '+mentorName+' פה כדי לעזור ולהיות איתך.');
+  var m2=L.join('\n\n');
+  var m3='קבוצת התלמידים נמצאת בתוך האפליקציה 😊\nלוחצים למטה על "תפריט", ואז על "קהילה". הקבוצה שלך היא "מתקדמים ביחד - האקדמית", ואפשר לכתוב ולשאול שם.\nהנה גם קישור ישיר: https://haakademit.vercel.app/community';
+  document.getElementById('m1').value=m1;document.getElementById('m2').value=m2;document.getElementById('m3').value=m3;
   document.getElementById('out').style.display='block';
 };
-document.getElementById('copy').onclick=function(){
-  var i=document.getElementById('msgtxt');i.select();
-  try{navigator.clipboard.writeText(i.value).then(function(){document.getElementById('msg').textContent='ההודעה הועתקה'})}catch(e){document.execCommand('copy');document.getElementById('msg').textContent='ההודעה הועתקה'}
-};
+[].forEach.call(document.querySelectorAll('.cp'),function(b){b.onclick=function(){
+  var i=document.getElementById(b.getAttribute('data-t'));i.select();
+  try{navigator.clipboard.writeText(i.value)}catch(x){document.execCommand('copy')}
+  document.getElementById('msg').textContent='ההודעה הועתקה';
+}});
 </script>
 </body>
 </html>

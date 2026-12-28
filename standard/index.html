@@ -50,9 +50,18 @@ nav a:hover{background:var(--g);color:#fff;border-color:transparent}
 .wbox .btn.alt2{background:#fff;color:var(--pink);border:1.5px solid var(--pink)}
 .wsign{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink)}
 .wsign b{display:block;color:var(--pink)}
+
+#plan{margin-top:10px;background:var(--soft);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+#plan h3{margin:0 0 10px;font-size:18px;color:var(--pink)}
+#plan .pr{margin:0 0 8px;color:var(--ink);line-height:1.7}
+#plan ol{margin:6px 0 10px;padding-inline-start:22px;color:var(--ink);line-height:1.75}
+#plan ol li{margin-bottom:4px}
+#plan .pn{background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0 10px;border-right:4px solid var(--pink);font-weight:500}
+#plan .pc{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink);line-height:1.7}
+#plan a.pb{display:inline-block;margin-top:8px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px}
 </style>
 <section class="welcome"><div class="wrap"><div class="wbox">
-  <div id="hello" hidden style="margin-bottom:14px"><h2 id="hello-h" style="margin-bottom:6px"></h2><p id="hello-p" style="font-size:18px;color:var(--ink);margin-bottom:6px"></p></div>
+  <div id="hello" hidden style="margin-bottom:14px"><h2 id="hello-h" style="margin-bottom:6px"></h2><p id="hello-p" style="font-size:18px;color:var(--ink);margin-bottom:6px"></p><div id="plan" hidden></div></div>
   <h2>שמחים שהצטרפת אלינו! 🌸</h2>
   <p>זהו מספר הליווי האישי שלך: 053-5650595. דרכו ניתן לפנות למנטור/ית בכל שאלה, התייעצות או צורך בהכוונה לאורך הדרך.</p>
   <a class="btn" href="https://wa.me/972535650595" target="_blank" rel="noopener">לפנייה בוואטסאפ · 053-5650595</a>
@@ -308,6 +317,36 @@ footer{padding-bottom:90px}
   }
 })();
 
+/*PLAN*/
+(function(){
+  var q=new URLSearchParams(location.search),h=q.get('h'),y=parseInt(q.get('y'),10),tr=q.get('track')||'';
+  var HL={'30m':'חצי שעה','1':'שעה','1-2':'בין שעה לשעתיים','2-3':'בין שעתיים לשלוש שעות','3':'שלוש שעות ומעלה'};
+  if(!HL[h])h=null;
+  if(!(y>0&&y<1000000))y=null;
+  if(!h&&!y)return;
+  var box=document.getElementById('plan'),hello=document.getElementById('hello');
+  if(!box||!hello)return;
+  var social=tr==='social',paid=tr&&!social&&['paid','cash','paid_cash'].indexOf(tr)>-1;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+  box.appendChild(el('h3','','התוכנית האישית שלך'));
+  var mname=null;
+  if(social){mname='שני';box.appendChild(el('p','pr','המנטורית שלך: שני, מנטורית סושיאל וליווי מנטלי.'))}
+  else if(paid){mname='דניאל';box.appendChild(el('p','pr','המנטור שלך: דניאל, קמפיינר עם 7 שנים בתחום.'))}
+  if(h)box.appendChild(el('p','pr','זמן ללמידה ביום: '+HL[h]+'.'));
+  if(y)box.appendChild(el('p','pr','המטרה הראשונית: כ-'+y.toLocaleString('en-US')+' ₪ נוספים בחודש.'));
+  box.appendChild(el('p','pr','השלבים בעבודה, לפי הסדר:'));
+  var ol=el('ol');
+  ['פרקים 1 ו-2: פרקי הקדמה ומוטיבציה.','פרק 3: נכנסים לתכל׳ס, שלב אחר שלב, ומדמים עבודה עם לקוח. זו מטרת המשימות.','בסיום הלמידה: משימת סיכום, שהיא תחילת בניית תיק העבודות, כי חשוב לצאת עם תיק עבודות אמיתי.','אחרי זה: גיוס לקוחות ויישום החומר, עם הדרכה ושלבים ברורים איך ומה לעשות.'].forEach(function(t){ol.appendChild(el('li','',t))});
+  box.appendChild(ol);
+  if(paid)box.appendChild(el('div','pn','שימו לב: תחום הממומן מתבצע דרך מחשב בלבד.'));
+  if(mname)box.appendChild(el('p','pr','לאורך כל הדרך נוי ו'+mname+' כאן כדי לעזור וללוות.'));
+  var c=el('div','pc');
+  c.appendChild(el('div','','קבוצת התלמידים נמצאת בתוך האפליקציה: לוחצים למטה על "תפריט" ואז על "קהילה". הקבוצה היא "מתקדמים ביחד - האקדמית", ואפשר לכתוב ולשאול שם.'));
+  var a=el('a','pb','לקבוצת התלמידים');a.href='https://haakademit.vercel.app/community';a.target='_blank';a.rel='noopener';
+  c.appendChild(a);box.appendChild(c);
+  box.hidden=false;hello.hidden=false;
+})();
+
 /*BASICS*/
 (function(){
   var b=new URLSearchParams(location.search).get('b');
@@ -362,6 +401,7 @@ footer{padding-bottom:90px}
    ['אחר כך עוברים על','אחר כך עובר על','אחר כך עוברת על'],
    ['ובהמשך ממשיכים בשאר הקורס','ובהמשך ממשיך בשאר הקורס','ובהמשך ממשיכה בשאר הקורס'],
    ['נכנסים קודם לבסיס הדיגיטלי, ואחרי שמסיימים עוברים','נכנס קודם לבסיס הדיגיטלי, ואחרי שמסיים עובר','נכנסת קודם לבסיס הדיגיטלי, ואחרי שמסיימת עוברת'],
+   ['שימו לב: תחום הממומן','שים לב: תחום הממומן','שימי לב: תחום הממומן'],
    ['איתכם לאורך','איתך לאורך','איתך לאורך'],
    ['לעצמכם','לעצמך','לעצמך'],
    ['על עצמכם את מה שאתם אומרים ללקוחות שלכם','על עצמך את מה שאתה אומר ללקוחות שלך','על עצמך את מה שאת אומרת ללקוחות שלך'],
