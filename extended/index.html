@@ -335,8 +335,8 @@ footer{padding-bottom:90px}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
   box.appendChild(el('h3','','התוכנית האישית שלך'));
   var mname=null;
-  if(social){mname='שני';box.appendChild(el('p','pr','המנטורית שלך: שני, מנטורית סושיאל וליווי מנטלי.'))}
-  else if(paid){mname='דניאל';box.appendChild(el('p','pr','המנטור שלך: דניאל, קמפיינר עם 7 שנים בתחום.'))}
+  if(social){mname='שני';box.appendChild(el('p','pr','המנטורית שלך: שני.'))}
+  else if(paid){mname='דניאל';box.appendChild(el('p','pr','המנטור שלך: דניאל.'))}
   if(h)box.appendChild(el('p','pr','זמן ללמידה ביום: '+HL[h]+'.'));
   if(y)box.appendChild(el('p','pr','המטרה הראשונית: כ-'+y.toLocaleString('en-US')+' ₪ נוספים בחודש.'));
   box.appendChild(el('p','pr','השלבים בעבודה, לפי הסדר:'));
