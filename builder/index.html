@@ -56,6 +56,7 @@ button,.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:9
   <select id="ver"><option value="standard">סילבוס לא מורחב</option><option value="extended">סילבוס מורחב</option></select>
   <label for="track">המסלול שנבחר</label>
   <select id="track"></select>
+  <div id="thint" style="font-size:14px;color:#8a5a6e;margin:4px 0 8px"></div>
   <button class="go" id="make">יצירת קישור</button>
   <div id="out">
     <label for="m1">ההודעה לתלמיד (אפשר לערוך)</label>
@@ -73,7 +74,7 @@ function needB(){return !sks.every(function(c){return c.checked})}
 function hint(){document.getElementById('bhint').textContent=needB()?'לפי הסימונים: צריך להתחיל מהבסיס הדיגיטלי.':'לפי הסימונים: אפשר לדלג על הבסיס הדיגיטלי (יופיע כרענון לא חובה).'}
 sks.forEach(function(c){c.onchange=hint});hint();
 var ver=document.getElementById('ver'),trk=document.getElementById('track');
-function fill(){trk.innerHTML='';base[ver.value].forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];trk.appendChild(e)})}
+function fill(){document.getElementById('thint').textContent=ver.value==='extended'?'בסילבוס המורחב אפשר לבחור גם קאש קלוד, וגם ממומן וקאש קלוד ביחד.':'כדי לבחור קאש קלוד, יש לבחור קודם "סילבוס מורחב".';trk.innerHTML='';base[ver.value].forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];trk.appendChild(e)})}
 ver.onchange=fill;fill();
 document.getElementById('make').onclick=function(){
   var n=document.getElementById('name').value.trim();
